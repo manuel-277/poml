@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#6b46c1" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="POML">
+  
+  <title>POML – Pensamento Original de Manuel Luciano</title>
+  
+  <!-- Ícone embutido -->
+  <link rel="icon" type="image/png" sizes="192x192" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgZmlsbD0iIzZiNDZjMSIvPjx0ZXh0IHg9Ijk2IiB5PSIxMDgiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSI4MCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk08L3RleHQ+PC9zdmc+">
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgZmlsbD0iIzZiNDZjMSIvPjx0ZXh0IHg9IjkwIiB5PSIxMDEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSI3MCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk08L3RleHQ+PC9zdmc+">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style id="main-style">
+    :root {
+      --bg: #fafafa;
+      --card: #ffffff;
+      --text: #2d3748;
+      --accent: #6b46c1;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1a1a1a;
+        --card: #2d2d2d;
+        --text: #e2e8f0;
+        --accent: #a78bfa;
+        --shadow: rgba(0,0,0,0.3);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      margin: 0 auto 20px;
+      max-width: 600px;
+    }
+
+    .logo {
+      font-size: 32px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #6b46c1, #9f7aea);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-style: italic;
+      opacity: 0.85;
+      font-size: 17px;
+    }
+
+    .input-area {
+      max-width: 600px;
+      margin: 0 auto 25px;
+      background: var(--card);
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px var(--shadow);
+    }
+
+    textarea, select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 15px;
+    }
+    textarea { height: 100px; resize: none; }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    button {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    #saveBtn { background: var(--accent); color: white; }
+    #saveBtn:hover { background: #5a3aa0; }
+    .btn-export { background: #3182ce; color: white; }
+    .btn-backup { background: #48bb78; color: white; }
+    #clearBtn { background: #e53e3e; color: white; }
+
+    .thoughts {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .thought {
+      background: var(--card);
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 3px 10px var(--shadow);
+    }
+
+    .thought-category {
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--accent);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .thought-text { font-size: 17px; margin-bottom: 10px; line-height: 1.5; }
+    .thought-date { font-size: 12px; opacity: 0.7; }
+
+    .empty {
+      text-align: center;
+      padding: 30px 10px;
+      opacity: 0.6;
+      font-style: italic;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 13px;
+      opacity: 0.7;
+    }
+
+    /* Modo Apresentação */
+    .presentation-mode {
+      background: white !important;
+      padding: 0 !important;
+    }
+    .presentation-mode header,
+    .presentation-mode .input-area,
+    .presentation-mode footer,
+    .presentation-mode .btn-group {
+      display: none !important;
+    }
+    .presentation-mode .thought {
+      background: white;
+      box-shadow: none;
+      border: none;
+      padding: 40px 20px;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .presentation-mode .thought-category {
+      color: #6b46c1;
+      font-size: 16px;
+    }
+    .presentation-mode .thought-text {
+      font-size: 24px;
+      line-height: 1.6;
+    }
+    .presentation-mode .thought-date {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">🪶 POML</div>
+    <div class="subtitle">Pensamento Original de Manuel Luciano</div>
+  </header>
+
+  <div class="input-area">
+    <select id="categoria">
+      <option value="geral">Geral</option>
+      <option value="sonho">Sonho</option>
+      <option value="tecnica">Ideia Técnica</option>
+      <option value="frase">Frase de Coragem</option>
+      <option value="progresso">Meu Progresso</option>
+    </select>
+    <textarea id="novaIdeia" placeholder="Escreva aqui..."></textarea>
+    <div class="btn-group">
+      <button id="saveBtn" onclick="adicionarPensamento()"><i class="fas fa-feather-alt"></i> Salvar</button>
+      <button class="btn-export" onclick="exportarPublico()"><i class="fas fa-globe"></i> Versão Pública</button>
+      <button class="btn-export" onclick="exportarCompleto()"><i class="fas fa-file-export"></i> Exportar Tudo</button>
+      <button class="btn-backup" onclick="fazerBackupManual()"><i class="fas fa-save"></i> Backup Agora</button>
+      <button onclick="ativarModoApresentacao()"><i class="fas fa-tv"></i> Apresentar</button>
+      <button id="clearBtn" onclick="limparTudo()"><i class="fas fa-trash"></i> Apagar</button>
+    </div>
+  </div>
+
+  <div class="thoughts" id="listaPensamentos"></div>
+
+  <footer>
+    POML v5 • Funciona offline • Feito por Manuel Luciano
+  </footer>
+
+  <script>
+    const categorias = {
+      geral: 'Geral',
+      sonho: 'Sonho',
+      tecnica: 'Ideia Técnica',
+      frase: 'Frase de Coragem',
+      progresso: 'Meu Progresso'
+    };
+
+    let contadorPensamentos = 0;
+
+    function adicionarPensamento() {
+      const texto = document.getElementById('novaIdeia').value.trim();
+      const cat = document.getElementById('categoria').value;
+      if (!texto) return alert('Escreva algo antes de salvar.');
+
+      const agora = new Date();
+      const dataFormatada = agora.toLocaleDateString('pt-BR') + ' às ' + 
+                            agora.toLocaleTimeString('pt-BR', { hour12: false });
+
+      const lista = document.getElementById('listaPensamentos');
+      const div = document.createElement('div');
+      div.className = 'thought';
+      div.dataset.categoria = cat;
+      div.innerHTML = `
+        <div class="thought-category">${categorias[cat]}</div>
+        <div class="thought-text">${texto}</div>
+        <div class="thought-date"><i class="far fa-clock"></i> ${dataFormatada}</div>
+      `;
+      lista.insertBefore(div, lista.firstChild);
+      salvarNoStorage();
+      document.getElementById('novaIdeia').value = '';
+
+      // Contador para backup automático
+      contadorPensamentos++;
+      if (contadorPensamentos % 5 === 0) {
+        fazerBackupAutomatico();
+      }
+    }
+
+    function salvarNoStorage() {
+      const pensamentos = [];
+      document.querySelectorAll('.thought').forEach(el => {
+        const cat = el.dataset.categoria;
+        const texto = el.querySelector('.thought-text').textContent;
+        const data = el.querySelector('.thought-date').textContent.replace('🕒 ', '');
+        pensamentos.push({ cat, texto, data });
+      });
+      localStorage.setItem('poml_v5', JSON.stringify(pensamentos));
+      localStorage.setItem('poml_contador', contadorPensamentos.toString());
+    }
+
+    function carregarDoStorage() {
+      const dados = localStorage.getItem('poml_v5');
+      const cont = localStorage.getItem('poml_contador');
+      if (cont) contadorPensamentos = parseInt(cont);
+
+      if (dados) {
+        const pensamentos = JSON.parse(dados);
+        const lista = document.getElementById('listaPensamentos');
+        lista.innerHTML = '';
+        pensamentos.reverse().forEach(p => {
+          const div = document.createElement('div');
+          div.className = 'thought';
+          div.dataset.categoria = p.cat;
+          div.innerHTML = `
+            <div class="thought-category">${categorias[p.cat] || p.cat}</div>
+            <div class="thought-text">${p.texto}</div>
+            <div class="thought-date"><i class="far fa-clock"></i> ${p.data}</div>
+          `;
+          lista.appendChild(div);
+        });
+      }
+      atualizarVazio();
+    }
+
+    function atualizarVazio() {
+      const lista = document.getElementById('listaPensamentos');
+      if (lista.children.length === 0) {
+        lista.innerHTML = '<div class="empty">Nenhum pensamento ainda. O primeiro passo é sempre o mais corajoso.</div>';
+      }
+    }
+
+    function limparTudo() {
+      if (confirm('Apagar todos os pensamentos?')) {
+        localStorage.removeItem('poml_v5');
+        localStorage.removeItem('poml_contador');
+        contadorPensamentos = 0;
+        document.getElementById('listaPensamentos').innerHTML = '';
+        atualizarVazio();
+      }
+    }
+
+    // === MODO APRESENTAÇÃO ===
+    function ativarModoApresentacao() {
+      if (!document.getElementById('listaPensamentos').children.length) {
+        return alert('Adicione pelo menos um pensamento antes da apresentação.');
+      }
+      document.body.classList.add('presentation-mode');
+      document.body.innerHTML += `
+        <button onclick="sairModoApresentacao()" 
+                style="position:fixed;top:20px;right:20px;z-index:1000;background:#e53e3e;color:white;border:none;padding:10px;border-radius:5px;cursor:pointer;">
+          ✕ Sair da Apresentação
+        </button>
+      `;
+    }
+
+    function sairModoApresentacao() {
+      location.reload(); // Simples e eficaz
+    }
+
+    // === BACKUP AUTOMÁTICO ===
+    function fazerBackupAutomatico() {
+      const pensamentos = document.querySelectorAll('.thought');
+      if (!pensamentos.length) return;
+
+      let html = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Backup POML</title></head><body><h1>Backup Automático - POML</h1>';
+      pensamentos.forEach(el => {
+        const cat = el.querySelector('.thought-category').textContent;
+        const txt = el.querySelector('.thought-text').textContent;
+        const dt = el.querySelector('.thought-date').textContent;
+        html += `<div><strong>[${cat}]</strong> ${txt} <small>(${dt})</small></div><hr>`;
+      });
+      html += '</body></html>';
+
+      const blob = new Blob([html], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `poml_backup_${new Date().toISOString().slice(0,10)}.html`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function fazerBackupManual() {
+      fazerBackupAutomatico();
+      alert('Backup salvo na pasta de Downloads!');
+    }
+
+    // === VERSÃO PÚBLICA (só frases e ideias técnicas) ===
+    function exportarPublico() {
+      const pensamentos = Array.from(document.querySelectorAll('.thought'))
+        .filter(el => {
+          const cat = el.dataset.categoria;
+          return cat === 'frase' || cat === 'tecnica';
+        });
+
+      if (!pensamentos.length) return alert('Adicione "Frases de Coragem" ou "Ideias Técnicas" para exportar a versão pública.');
+
+      let htmlPens = '';
+      pensamentos.forEach(el => {
+        const cat = el.querySelector('.thought-category').textContent;
+        const texto = el.querySelector('.thought-text').textContent;
+        htmlPens += `
+          <div class="thought">
+            <div class="thought-category">${cat}</div>
+            <div class="thought-text">${texto}</div>
+          </div>
+        `;
+      });
+
+      const htmlCompleto = `
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POML - Público</title>
+  <style>
+    body { font-family: sans-serif; background: #f9f9f9; color: #2d3748; padding: 20px; }
+    .container { max-width: 700px; margin: 0 auto; }
+    .header { text-align: center; margin-bottom: 30px; }
+    .logo { font-size: 28px; color: #6b46c1; font-weight: bold; }
+    .thought { background: white; padding: 20px; margin-bottom: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .thought-category { font-size: 13px; font-weight: bold; color: #6b46c1; margin-bottom: 8px; text-transform: uppercase; }
+    .thought-text { font-size: 18px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">🪶 POML</div>
+      <div>Pensamento Original de Manuel Luciano</div>
+    </div>
+    ${htmlPens}
+    <div style="text-align:center; margin-top:30px; font-size:14px; color:#777;">
+      Este é um recorte público do meu trabalho. — Manuel Luciano
+    </div>
+  </div>
+</body>
+</html>`;
+
+      downloadArquivo(htmlCompleto, 'poml_publico.html', 'text/html');
+    }
+
+    // Exportar tudo (completo)
+    function exportarCompleto() {
+      const pens = document.querySelectorAll('.thought');
+      if (!pens.length) return alert('Nada para exportar.');
+      let htmlPens = '';
+      pens.forEach(el => {
+        const cat = el.querySelector('.thought-category').textContent;
+        const texto = el.querySelector('.thought-text').textContent;
+        const data = el.querySelector('.thought-date').textContent;
+        htmlPens += `
+          <div class="thought">
+            <div class="thought-category">${cat}</div>
+            <div class="thought-text">${texto}</div>
+            <div class="thought-date">${data}</div>
+          </div>
+        `;
+      });
+
+      const htmlCompleto = `
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POML – Backup Completo</title>
+  <style>
+    body { font-family: sans-serif; background: #f9f9f9; color: #2d3748; padding: 20px; }
+    .container { max-width: 700px; margin: 0 auto; }
+    .header { text-align: center; margin-bottom: 30px; }
+    .logo { font-size: 28px; color: #6b46c1; font-weight: bold; }
+    .thought { background: white; padding: 20px; margin-bottom: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .thought-category { font-size: 13px; font-weight: bold; color: #6b46c1; margin-bottom: 8px; }
+    .thought-text { font-size: 17px; margin-bottom: 8px; line-height: 1.5; }
+    .thought-date { font-size: 12px; color: #777; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">🪶 POML</div>
+      <div>Backup Completo – Pensamento Original de Manuel Luciano</div>
+    </div>
+    ${htmlPens}
+  </div>
+</body>
+</html>`;
+      downloadArquivo(htmlCompleto, 'poml_completo.html', 'text/html');
+    }
+
+    function downloadArquivo(conteudo, nome, tipo) {
+      const blob = new Blob([conteudo], { type: tipo + ';charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = nome;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Iniciar
+    window.onload = () => {
+      carregarDoStorage();
+    };
+  </script>
+</body>
+</html>
